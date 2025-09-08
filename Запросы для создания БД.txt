@@ -1,0 +1,22 @@
+CREATE TABLE users (
+    user_id   SERIAL PRIMARY KEY,
+    username  VARCHAR(100) UNIQUE,
+    join_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE words (
+    word_id     SERIAL PRIMARY KEY,
+    word_text   VARCHAR(100) NOT NULL UNIQUE,
+    translation VARCHAR(200)
+);
+
+CREATE TABLE user_words (
+    user_id  INTEGER NOT NULL,
+    word_id  INTEGER NOT NULL,
+    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, word_id),
+    CONSTRAINT fk_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE,
+    CONSTRAINT fk_word FOREIGN KEY (word_id)
+        REFERENCES words (word_id) ON DELETE CASCADE
+);
